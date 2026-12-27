@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: brlt-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: brlt_fleet
+      POSTGRES_USER: brlt_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - brlt_pgdata:/var/lib/postgresql/data
+      - ./server/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+volumes:
+  brlt_pgdata:
